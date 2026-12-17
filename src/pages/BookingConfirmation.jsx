@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { formatDate } from '../utils/format';
+import { formatDate, formatType, formatPrice } from '../utils/format';
 
 function BookingConfirmation() {
   const { state } = useLocation();
@@ -8,7 +8,7 @@ function BookingConfirmation() {
   // opened directly (page refresh) -> nothing to show
   if (!state?.booking) return <Navigate to="/bookings" replace />;
 
-  const { booking, temple, slot, persons } = state;
+  const { booking, temple, slot } = state;
 
   return (
     <div className="content">
@@ -19,9 +19,16 @@ function BookingConfirmation() {
         <div className="details">
           <p><strong>Booking ID:</strong> {booking._id}</p>
           <p><strong>Temple:</strong> {temple.name}, {temple.location}</p>
+          <p><strong>Darshan type:</strong> {formatType(slot.type)}</p>
           <p><strong>Date:</strong> {formatDate(slot.date)}</p>
           <p><strong>Time slot:</strong> {slot.timeSlot}</p>
-          <p><strong>Persons:</strong> {persons}</p>
+          <p><strong>Persons:</strong> {booking.persons}</p>
+          <ul className="devotee-list">
+            {booking.devotees?.map((d, i) => (
+              <li key={i}>{d.name}, age {d.age}</li>
+            ))}
+          </ul>
+          <p><strong>Amount:</strong> {formatPrice(booking.totalAmount)}</p>
           <p><strong>Status:</strong> {booking.status}</p>
         </div>
 

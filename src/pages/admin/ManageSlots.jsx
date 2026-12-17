@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import api, { getError } from '../../api/api';
-import { formatDate } from '../../utils/format';
+import { formatDate, formatType, formatPrice, DARSHAN_TYPES } from '../../utils/format';
 
-const emptyForm = { temple: '', date: '', timeSlot: '', capacity: '' };
+const emptyForm = { temple: '', type: 'sarva', date: '', timeSlot: '', capacity: '' };
 
 function ManageSlots() {
   const [temples, setTemples] = useState([]);
@@ -69,6 +69,11 @@ function ManageSlots() {
             <option key={t._id} value={t._id}>{t.name}</option>
           ))}
         </select>
+        <select name="type" value={form.type} onChange={handleChange} required>
+          {Object.entries(DARSHAN_TYPES).map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </select>
         <input type="date" name="date" value={form.date}
                onChange={handleChange} required />
         <input name="timeSlot" placeholder="Time slot, e.g. 6:00 AM - 8:00 AM"
@@ -85,14 +90,19 @@ function ManageSlots() {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Temple</th><th>Date</th><th>Time</th><th>Booked</th><th></th></tr>
+            <tr>
+              <th>Temple</th><th>Type</th><th>Date</th><th>Time</th>
+              <th>Price</th><th>Booked</th><th></th>
+            </tr>
           </thead>
           <tbody>
             {slots.map((s) => (
               <tr key={s._id}>
                 <td>{s.temple?.name || 'Deleted temple'}</td>
+                <td>{formatType(s.type)}</td>
                 <td>{formatDate(s.date)}</td>
                 <td>{s.timeSlot}</td>
+                <td>{formatPrice(s.price)}</td>
                 <td>{s.bookedCount} / {s.capacity}</td>
                 <td>
                   <button className="danger" onClick={() => handleDelete(s._id)}>

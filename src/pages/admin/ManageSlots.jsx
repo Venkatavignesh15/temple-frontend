@@ -3,6 +3,11 @@ import api, { getError } from '../../api/api';
 import { formatDate, formatType, formatPrice, DARSHAN_TYPES } from '../../utils/format';
 
 const emptyForm = { temple: '', type: 'sarva', date: '', timeSlot: '', capacity: '' };
+<select name="type" value={form.type} onChange={handleChange}>
+  <option value="sarva">Sarva Darshan</option>
+  <option value="vip">VIP Darshan</option>
+  <option value="senior">Senior Citizen Darshan</option>
+</select>
 
 function ManageSlots() {
   const [temples, setTemples] = useState([]);
